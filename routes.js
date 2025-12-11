@@ -15,7 +15,10 @@ router.post('/', (req, res) => {
     const { username, password } = req.body;
     User.create({ username, password })
         .then(user => res.status(201).json(user))
-        .catch(err => res.status(500).json({ error: 'Failed to create user' }))
+        .catch(err =>{ 
+            console.error('ERRO DETALHADO DO SEQUELIZE:', err);
+            res.status(500).json({ error: 'Failed to create user' });
+        })
 })
 
 router.get('/:id', (req, res) => {
@@ -38,7 +41,7 @@ router.post('/:userid/todos', (req, res) => {
     const { title, description } = req.body;
     const { userid } = req.params;
 
-    Todo.create({ title, description, userid })
+    Todo.create({ title, description, userId: userid })
         .then(todo => res.status(201).json(todo))
         .catch(err => res.status(500).json({ error: 'Failed to create todo' }))
 })
@@ -54,7 +57,7 @@ router.delete('/:userid/todos/:id', (req, res) => {
         .catch(err => res.status(500).json({ error: 'Failed to delete todo' }))
 })
 
-router.put('/:userid/todos/:id/completed', (req, res) => {
+router.put('/:userid/todos/:id', (req, res) => {
     const { userid, id } = req.params;
     const { completed } = req.body;
 
